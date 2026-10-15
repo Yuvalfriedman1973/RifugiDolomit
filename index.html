@@ -1,9 +1,10 @@
+```html
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dolomiti Rifugi Radar | מערכת ניטור והתראות לפי אשכולות</title>
+  <title>Dolomiti Rifugi Radar | מערכת ניטור אשכול אבראו</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Heebo & Assistant -->
@@ -27,8 +28,8 @@
       font-family: 'Assistant', sans-serif;
       background: #f1f5f9;
       background-image: 
-        radial-gradient(at 0% 0%, rgba(224, 242, 254, 0.6) 0px, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(243, 232, 255, 0.5) 0px, transparent 50%),
+        radial-gradient(at 0% 0%, rgba(243, 232, 255, 0.6) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(224, 242, 254, 0.5) 0px, transparent 50%),
         radial-gradient(at 50% 50%, rgba(236, 253, 245, 0.4) 0px, transparent 60%);
       color: #0f172a;
       min-height: 100vh;
@@ -50,7 +51,7 @@
     }
   </style>
 </head>
-<body class="flex flex-col min-h-screen text-slate-800 antialiased selection:bg-teal-700 selection:text-white">
+<body class="flex flex-col min-h-screen text-slate-800 antialiased selection:bg-purple-700 selection:text-white">
 
   <!-- Top Navigation Header -->
   <header class="border-b border-slate-300 bg-white/95 backdrop-blur-md sticky top-0 z-40 shadow-sm">
@@ -59,7 +60,7 @@
       <!-- Brand & Title -->
       <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-start">
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-teal-700 to-indigo-600 flex items-center justify-center shadow-md shadow-slate-900/10 text-2xl text-white">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-purple-800 to-indigo-600 flex items-center justify-center shadow-md shadow-slate-900/10 text-2xl text-white">
             🏔️
           </div>
           <div>
@@ -67,13 +68,13 @@
               <h1 class="text-xl sm:text-2xl font-black font-heading tracking-tight text-slate-950">
                 Dolomiti Rifugi Radar
               </h1>
-              <span class="text-xs px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-950 border border-orange-300 font-bold">אשכולות 1 ו-2 (14 בקתות)</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-950 border border-purple-300 font-bold">אשכול אבראו (9 בקתות)</span>
             </div>
-            <p class="text-xs text-slate-600 font-medium hidden sm:block">מעקב פתיחת הרשמות, חלוקה ל-2 אשכולות (לגאזואי ואבראו) ותחליפים גיאוגרפיים</p>
+            <p class="text-xs text-slate-600 font-medium hidden sm:block">מעקב פתיחת הרשמות עבור אשכול אבראו (5 Torri, Passo Giau, Lago Federa) ותחליפים</p>
           </div>
         </div>
 
-        <button onclick="openAddHutModal()" class="md:hidden flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-sm transition">
+        <button onclick="openAddHutModal()" class="md:hidden flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-800 hover:bg-purple-900 text-white font-bold text-xs shadow-sm transition">
           <span>➕</span>
           <span>הוסף</span>
         </button>
@@ -96,7 +97,7 @@
           <span class="hidden sm:inline">קוד ענן (24/7)</span>
         </button>
 
-        <button onclick="openAddHutModal()" class="hidden md:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-md shadow-teal-900/20 transition">
+        <button onclick="openAddHutModal()" class="hidden md:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-800 hover:bg-purple-900 text-white font-bold text-xs sm:text-sm shadow-md shadow-purple-950/20 transition">
           <span>➕</span>
           <span>הוסף בקתה</span>
         </button>
@@ -110,8 +111,8 @@
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       <div class="bg-slate-200 border-2 border-slate-400 rounded-2xl p-4 sm:p-5 flex items-center justify-between shadow-sm">
         <div>
-          <span class="text-xs sm:text-sm text-slate-800 font-bold block">סה"כ בקתות באשכולות</span>
-          <span id="stat-total" class="text-2xl sm:text-3xl font-black text-slate-950 mt-1 block">14</span>
+          <span class="text-xs sm:text-sm text-slate-800 font-bold block">סה"כ בקתות באשכול</span>
+          <span id="stat-total" class="text-2xl sm:text-3xl font-black text-slate-950 mt-1 block">9</span>
         </div>
         <div class="w-12 h-12 rounded-xl bg-slate-300 border border-slate-400 flex items-center justify-center text-xl text-slate-900 shadow-inner">
           📍
@@ -131,7 +132,7 @@
       <div class="bg-amber-100 border-2 border-amber-500 rounded-2xl p-4 sm:p-5 flex items-center justify-between shadow-sm">
         <div>
           <span class="text-xs sm:text-sm text-amber-950 font-bold block">ממתינות לפתיחה</span>
-          <span id="stat-closed" class="text-2xl sm:text-3xl font-black text-amber-950 mt-1 block">13</span>
+          <span id="stat-closed" class="text-2xl sm:text-3xl font-black text-amber-950 mt-1 block">8</span>
         </div>
         <div class="w-12 h-12 rounded-xl bg-amber-200 border border-amber-400 flex items-center justify-center text-xl text-amber-950 shadow-inner">
           ⏳
@@ -142,7 +143,7 @@
         <div>
           <span class="text-xs sm:text-sm text-slate-800 font-bold block">בדיקה אחרונה</span>
           <span id="stat-last-checked" class="text-sm sm:text-base font-bold text-slate-950 mt-1 block">עכשיו</span>
-          <span id="auto-check-timer" class="text-[11px] text-teal-950 font-mono font-black">סבב בעוד 15:00</span>
+          <span id="auto-check-timer" class="text-[11px] text-purple-950 font-mono font-black">סבב בעוד 15:00</span>
         </div>
         <div class="w-12 h-12 rounded-xl bg-slate-300 border border-slate-400 flex items-center justify-center text-xl text-sky-900 shadow-inner">
           ⏱️
@@ -156,12 +157,12 @@
       <!-- Top Row: Global actions -->
       <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 border-b border-slate-200 pb-3">
         <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-check-all" onclick="checkAllHuts()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-md transition">
+          <button id="btn-check-all" onclick="checkAllHuts()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-purple-800 hover:bg-purple-900 text-white font-bold text-xs sm:text-sm shadow-md transition">
             <svg id="spinner-check-all" class="w-4 h-4 hidden animate-spin" fill="none" viewBox="0 0 24 24">
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
               <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
             </svg>
-            <span id="text-check-all">סרוק את כל 14 הבקתות</span>
+            <span id="text-check-all">סרוק את כל 9 הבקתות</span>
             <span>⚡</span>
           </button>
 
@@ -184,10 +185,10 @@
         <!-- Search & Status filter -->
         <div class="flex items-center gap-2 w-full lg:w-auto">
           <div class="relative flex-grow lg:w-64">
-            <input type="text" id="search-input" oninput="renderHuts()" placeholder="חיפוש בקתה או אזור..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 pr-9 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-teal-700 focus:ring-1 focus:ring-teal-700 transition font-medium">
+            <input type="text" id="search-input" oninput="renderHuts()" placeholder="חיפוש בקתה או אזור..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 pr-9 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-purple-700 focus:ring-1 focus:ring-purple-700 transition font-medium">
             <span class="absolute right-3 top-2.5 text-slate-400 text-sm">🔍</span>
           </div>
-          <select id="status-filter" onchange="renderHuts()" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-900 font-bold focus:outline-none focus:border-teal-700 shrink-0">
+          <select id="status-filter" onchange="renderHuts()" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-900 font-bold focus:outline-none focus:border-purple-700 shrink-0">
             <option value="ALL">כל הסטטוסים</option>
             <option value="OPEN">פתוח בלבד 🟢</option>
             <option value="CLOSED">ממתין לפתיחה ⏳</option>
@@ -196,20 +197,17 @@
         </div>
       </div>
 
-      <!-- Bottom Row: Cluster Selection Tabs -->
+      <!-- Bottom Row: Filter Tabs -->
       <div class="flex items-center gap-1.5 flex-wrap pt-0.5">
         <span class="text-xs font-black text-slate-700 ml-2">סינון תצוגה:</span>
         <button onclick="setClusterFilter('ALL')" id="tab-all" class="cluster-tab px-3 py-1.5 rounded-xl text-xs font-black transition border bg-slate-800 text-white border-slate-900 shadow-sm">
-          כל האשכולות (14)
+          כל הבקתות באשכול (9)
         </button>
         <button onclick="setClusterFilter('PRIMARY_ONLY')" id="tab-primary" class="cluster-tab px-3 py-1.5 rounded-xl text-xs font-black transition border bg-amber-50 hover:bg-amber-100 text-amber-950 border-amber-300">
-          👑 2 בחירות ראשיות (Lagazuoi, Averau)
+          👑 בחירה ראשית (Rifugio Averau)
         </button>
-        <button onclick="setClusterFilter('LAGAZUOI')" id="tab-lagazuoi" class="cluster-tab px-3 py-1.5 rounded-xl text-xs font-black transition border bg-sky-50 hover:bg-sky-100 text-sky-950 border-sky-300">
-          🔵 אשכול 1: לגאזואי (6)
-        </button>
-        <button onclick="setClusterFilter('AVERAU')" id="tab-averau" class="cluster-tab px-3 py-1.5 rounded-xl text-xs font-black transition border bg-purple-50 hover:bg-purple-100 text-purple-950 border-purple-300">
-          🟣 אשכול 2: אבראו (8)
+        <button onclick="setClusterFilter('VERIFIED_ONLY')" id="tab-verified" class="cluster-tab px-3 py-1.5 rounded-xl text-xs font-black transition border bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border-emerald-300">
+          ✨ נבדק אישית ע"י יובל
         </button>
       </div>
     </div>
@@ -223,7 +221,7 @@
     <div id="empty-state" class="hidden text-center py-16 bg-white border-2 border-slate-300 rounded-2xl shadow-sm">
       <div class="text-5xl mb-3">🏔️</div>
       <h3 class="text-lg font-black text-slate-900">לא נמצאו בקתות תואמות לסינון</h3>
-      <p class="text-sm text-slate-600 mt-1">נסה לשנות את מונח החיפוש או ללחוץ על 'כל האשכולות'.</p>
+      <p class="text-sm text-slate-600 mt-1">נסה לשנות את מונח החיפוש או ללחוץ על 'כל הבקתות באשכול'.</p>
     </div>
 
     <!-- Activity Log Panel -->
@@ -253,20 +251,19 @@
         <input type="hidden" id="hut-id">
         <div>
           <label class="block text-xs font-bold text-slate-800 mb-1">שם הבקתה</label>
-          <input type="text" id="hut-name" required placeholder="למשל: Rifugio Salander" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-teal-700 focus:bg-white font-bold">
+          <input type="text" id="hut-name" required placeholder="למשל: Rifugio Averau" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-purple-700 focus:bg-white font-bold">
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-800 mb-1">אשכול / שיוך גיאוגרפי</label>
-            <select id="hut-cluster" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 font-bold focus:outline-none focus:border-teal-700">
-              <option value="LAGAZUOI">🔵 אשכול 1: לגאזואי (Passo Falzarego)</option>
-              <option value="AVERAU">🟣 אשכול 2: אבראו (5 Torri / Passo Giau)</option>
+            <label class="block text-xs font-bold text-slate-800 mb-1">אשכול</label>
+            <select id="hut-cluster" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 font-bold focus:outline-none focus:border-purple-700">
+              <option value="AVERAU">🟣 אשכול אבראו (5 Torri / Passo Giau / Federa)</option>
             </select>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-800 mb-1">סוג עדיפות</label>
-            <select id="hut-is-primary" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 font-bold focus:outline-none focus:border-teal-700">
+            <select id="hut-is-primary" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 font-bold focus:outline-none focus:border-purple-700">
               <option value="false">🔄 תחליף ישיר</option>
               <option value="true">👑 בחירה ראשונה (עדיפות עליונה)</option>
             </select>
@@ -276,37 +273,37 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-800 mb-1">אזור בדולומיטים</label>
-            <input type="text" id="hut-region" required placeholder="Passo Giau / Cortina" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-teal-700 focus:bg-white">
+            <input type="text" id="hut-region" required placeholder="Passo Giau / Cortina" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-purple-700 focus:bg-white">
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-800 mb-1">גובה (מטרים)</label>
-            <input type="number" id="hut-altitude" placeholder="2236" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-teal-700 focus:bg-white">
+            <input type="number" id="hut-altitude" placeholder="2413" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-purple-700 focus:bg-white">
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-black text-sky-900 mb-1">📏 מרחק וזמן הגעה מבקתת היעד</label>
-          <input type="text" id="hut-distance" placeholder="למשל: 1.8 ק&quot;מ (כ-35 דקות עלייה בשביל 561)" class="w-full bg-sky-50/70 border border-sky-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-sky-600 focus:bg-white font-bold">
+          <label class="block text-xs font-black text-purple-900 mb-1">📏 מרחק וזמן הגעה מבקתת היעד</label>
+          <input type="text" id="hut-distance" placeholder="למשל: 1.2 ק&quot;מ (25 דקות הליכה בשביל 439)" class="w-full bg-purple-50/70 border border-purple-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-purple-600 focus:bg-white font-bold">
         </div>
 
         <div>
           <label class="block text-xs font-black text-slate-800 mb-1">📅 צפי פתיחת הרשמה (חלון זמן משוער)</label>
-          <input type="text" id="hut-expected-opening" placeholder="למשל: דצמבר – ינואר" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-teal-700 focus:bg-white font-bold">
+          <input type="text" id="hut-expected-opening" placeholder="למשל: תחילת ינואר" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-purple-700 focus:bg-white font-bold">
         </div>
 
         <div>
           <label class="block text-xs font-bold text-slate-800 mb-1">כתובת אתר דף ההרשמה / הזמנות (URL)</label>
-          <input type="url" id="hut-url" required placeholder="https://..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-teal-700 focus:bg-white font-mono text-xs">
+          <input type="url" id="hut-url" required placeholder="https://..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-purple-700 focus:bg-white font-mono text-xs">
         </div>
 
         <div>
           <label class="block text-xs font-bold text-slate-800 mb-1">מילות מפתח שמעידות על פתיחה</label>
-          <input type="text" id="hut-keywords" value="Prenota, Book Now, Disponibile, Available, Prenotazioni aperte" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-teal-700 focus:bg-white">
+          <input type="text" id="hut-keywords" value="Prenota, Book Now, Disponibile, Available, Prenotazioni aperte" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-purple-700 focus:bg-white">
         </div>
 
         <div class="pt-3 flex justify-end gap-3">
           <button type="button" onclick="closeModal('modal-hut')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold">ביטול</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-md">שמור בקתה</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-purple-800 hover:bg-purple-900 text-white font-bold text-sm shadow-md">שמור בקתה</button>
         </div>
       </form>
     </div>
@@ -326,13 +323,13 @@
       <div class="space-y-4">
         <div>
           <label class="block text-xs font-bold text-slate-800 mb-1">Telegram Bot Token</label>
-          <input type="text" id="tg-token" placeholder="למשל: 123456789:ABCdefGhIJKlmNoPQ..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 font-mono text-xs focus:outline-none focus:border-teal-700 focus:bg-white">
+          <input type="text" id="tg-token" placeholder="למשל: 123456789:ABCdefGhIJKlmNoPQ..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 font-mono text-xs focus:outline-none focus:border-purple-700 focus:bg-white">
           <span class="text-[11px] text-slate-500">מופק מ-@BotFather בטלגרם.</span>
         </div>
 
         <div>
           <label class="block text-xs font-bold text-slate-800 mb-1">Telegram Chat ID</label>
-          <input type="text" id="tg-chat-id" placeholder="למשל: 987654321" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 font-mono text-xs focus:outline-none focus:border-teal-700 focus:bg-white">
+          <input type="text" id="tg-chat-id" placeholder="למשל: 987654321" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 font-mono text-xs focus:outline-none focus:border-purple-700 focus:bg-white">
           <span class="text-[11px] text-slate-500">ה-Chat ID שלך מ-@userinfobot.</span>
         </div>
 
@@ -340,7 +337,7 @@
           <button onclick="testTelegramNotification()" id="btn-test-tg" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-sky-800 font-bold text-xs border border-slate-300 transition">
             שלח הודעת ניסיון ✈️
           </button>
-          <button onclick="saveTelegramSettings()" class="px-5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-md transition">
+          <button onclick="saveTelegramSettings()" class="px-5 py-2 rounded-xl bg-purple-800 hover:bg-purple-900 text-white font-bold text-xs shadow-md transition">
             שמור הגדרות
           </button>
         </div>
@@ -356,7 +353,7 @@
         <span>✉</span> התראות Gmail (kzyuval@gmail.com)
       </h3>
       <p class="text-xs text-slate-600 mb-4 leading-relaxed font-medium">
-        ברגע שהמערכת מזהה פתיחת הרשמה (באשכול או בתחליף), ישלח מייל מיידי עם קישור ישיר.
+        ברגע שהמערכת מזהה פתיחת הרשמה באשכול אבראו או בתחליפיו, ישלח מייל מיידי עם קישור ישיר.
       </p>
 
       <div class="space-y-4">
@@ -375,7 +372,7 @@
           <button onclick="sendTestEmail()" id="btn-test-email" class="px-4 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-md">
             <span>🚀</span> שלח מייל בדיקה עכשיו
           </button>
-          <button onclick="saveEmailSettings()" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-md transition">
+          <button onclick="saveEmailSettings()" class="px-5 py-2.5 rounded-xl bg-purple-800 hover:bg-purple-900 text-white font-bold text-xs shadow-md transition">
             שמור הגדרות
           </button>
         </div>
@@ -391,13 +388,13 @@
         <span>⚙️</span> הפעלה אוטומטית 24/7 בענן בחינם
       </h3>
       <p class="text-xs text-slate-600 mb-4 leading-relaxed font-medium">
-        סקריפט Python ו-GitHub Actions המוכנים לריצה בענן לשליחת התראות ל-kzyuval@gmail.com עבור 14 הבקתות באשכולות 1 ו-2.
+        סקריפט Python ו-GitHub Actions המוכנים לריצה בענן לשליחת התראות ל-kzyuval@gmail.com עבור 9 הבקתות באשכול אבראו.
       </p>
 
       <div class="space-y-4">
         <div>
           <div class="flex items-center justify-between mb-1">
-            <span class="text-xs font-bold text-teal-800">1. סקריפט הסריקה המלא (rifugi_checker.py)</span>
+            <span class="text-xs font-bold text-purple-900">1. סקריפט הסריקה המלא (rifugi_checker.py)</span>
             <button onclick="copyCode('code-python')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold">העתק קוד</button>
           </div>
           <pre id="code-python" class="bg-slate-950 p-3 rounded-xl text-[11px] font-mono text-slate-100 overflow-x-auto border border-slate-800 max-h-48 custom-scrollbar" dir="ltr"></pre>
@@ -405,7 +402,7 @@
 
         <div>
           <div class="flex items-center justify-between mb-1">
-            <span class="text-xs font-bold text-teal-800">2. הגדרת ריצה אוטומטית (.github/workflows/monitor.yml)</span>
+            <span class="text-xs font-bold text-purple-900">2. הגדרת ריצה אוטומטית (.github/workflows/monitor.yml)</span>
             <button onclick="copyCode('code-yaml')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold">העתק YAML</button>
           </div>
           <pre id="code-yaml" class="bg-slate-950 p-3 rounded-xl text-[11px] font-mono text-slate-100 overflow-x-auto border border-slate-800 max-h-48 custom-scrollbar" dir="ltr"></pre>
@@ -423,14 +420,14 @@
       </h3>
       <div class="space-y-3">
         <div class="flex items-center gap-2 bg-slate-50 border border-slate-300 rounded-xl p-2.5">
-          <input type="text" id="modal-link-input" readonly class="w-full bg-transparent text-xs text-teal-900 font-mono font-bold outline-none">
-          <button onclick="copyModalLink()" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shrink-0 transition flex items-center gap-1 shadow-sm">
+          <input type="text" id="modal-link-input" readonly class="w-full bg-transparent text-xs text-purple-900 font-mono font-bold outline-none">
+          <button onclick="copyModalLink()" class="px-3 py-1.5 rounded-lg bg-purple-800 hover:bg-purple-900 text-white text-xs font-bold shrink-0 transition flex items-center gap-1 shadow-sm">
             <span>📋</span> העתק
           </button>
         </div>
         <div class="flex items-center justify-between pt-2">
           <button onclick="closeModal('modal-link')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">סגור</button>
-          <a id="modal-link-anchor" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-sm">
+          <a id="modal-link-anchor" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2 rounded-xl bg-purple-800 hover:bg-purple-900 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-sm">
             <span>🔗</span> פתח בלשונית חדשה
           </a>
         </div>
@@ -460,23 +457,11 @@
     };
 
     const CLUSTERS_CONFIG = {
-      LAGAZUOI: {
-        id: 'LAGAZUOI',
-        name: 'אשכול 1: לגאזואי (Passo Falzarego, Valparola, Scotoni & Tofane)',
-        badge: '🔵 אשכול לגאזואי',
-        description: 'רכס לגאזואי, מעברי פלצרגו וואלפארולה, עמק סקוטוני ומורדות הטופאנה. 5 תחליפים המכסים את כל צירי העלייה, הירידה והחיבור לאבראו.',
-        themeClasses: {
-          wrapper: 'bg-sky-50/90 border-2 border-sky-400',
-          headerBg: 'bg-gradient-to-r from-sky-700 to-teal-700 text-white',
-          primaryCard: 'bg-white border-2 border-amber-500 shadow-md ring-2 ring-amber-400/40',
-          substituteCard: 'bg-white border-2 border-sky-300 hover:border-sky-500 shadow-sm'
-        }
-      },
       AVERAU: {
         id: 'AVERAU',
-        name: 'אשכול 2: אבראו (5 Torri / Passo Giau)',
+        name: 'אשכול אבראו (5 Torri / Passo Giau / Lago Federa)',
         badge: '🟣 אשכול אבראו',
-        description: 'מתחם 5 Torri ומעבר ג\'יאו. כל הבקתות באשכול זה מחוברות בשבילי הליכה קצרים (15-30 דק\') או ברכבל ישיר לאבראו.',
+        description: 'מתחם 5 Torri, מעבר ג\'יאו, ועמק אגם פדרה (Croda da Lago). כל הבקתות מחוברות בשבילי הליכה ישירים או ברכבל ישיר לאבראו.',
         themeClasses: {
           wrapper: 'bg-purple-50/90 border-2 border-purple-400',
           headerBg: 'bg-gradient-to-r from-purple-800 to-indigo-800 text-white',
@@ -487,106 +472,7 @@
     };
 
     const INITIAL_HUTS = [
-      // --- CLUSTER 1: LAGAZUOI (6) ---
-      {
-        id: 'lagazuoi',
-        name: 'Rifugio Lagazuoi',
-        cluster: 'LAGAZUOI',
-        isPrimary: true,
-        priorityLabel: '👑 בחירה ראשונה (יעד ראשי)',
-        distanceFromPrimary: 'בקתת היעד הראשית (0 ק"מ)',
-        region: 'Passo Falzarego / Cortina',
-        altitude: 2752,
-        url: 'https://www.rifugiolagazuoi.com',
-        status: 'CLOSED',
-        expectedOpening: 'אמצע אוקטובר – תחילת נובמבר',
-        lastChecked: 'לפני זמן קצר',
-        checkMode: 'SCRAPER',
-        keywords: 'Prenota, Book Now, Disponibile, Available, Booking Open'
-      },
-      {
-        id: 'col_gallina',
-        name: 'Rifugio Col Gallina',
-        cluster: 'LAGAZUOI',
-        isPrimary: false,
-        priorityLabel: '🔄 תחליף ישיר (מעגל 1: פלצרגו)',
-        distanceFromPrimary: '3.5 ק"מ (כשעתיים הליכה בשביל 401/402, או 3 דק\' ברכבל ישיר ממעבר פלצרגו)',
-        region: 'Passo Falzarego / Cortina',
-        altitude: 2055,
-        url: 'https://rifugiocolgallina.com/',
-        status: 'CLOSED',
-        expectedOpening: 'נובמבר – דצמבר (נגיש לכביש)',
-        lastChecked: 'לפני זמן קצר',
-        checkMode: 'SCRAPER',
-        keywords: 'Prenota, Book Now, Booking, Camere, Disponibile'
-      },
-      {
-        id: 'passo_valparola',
-        name: 'Rifugio Passo Valparola',
-        cluster: 'LAGAZUOI',
-        isPrimary: false,
-        priorityLabel: '🔄 תחליף ישיר (מעגל 1: ואלפארולה)',
-        distanceFromPrimary: '3.8 ק"מ (כשעתיים עלייה בשביל 20B / Kaiserjäger, או 5 דק\' ברכב לרכבל)',
-        region: 'Passo Valparola (2168m)',
-        altitude: 2168,
-        url: 'https://rifugiopassovalparola.it/',
-        status: 'CLOSED',
-        expectedOpening: 'נובמבר – דצמבר (פתוח גם בחורף)',
-        lastChecked: 'לפני זמן קצר',
-        checkMode: 'SCRAPER',
-        keywords: 'Prenota, Book, Rooms, Camere, Disponibile, Info'
-      },
-      {
-        id: 'scotoni',
-        name: 'Rifugio Scotoni',
-        cluster: 'LAGAZUOI',
-        isPrimary: false,
-        priorityLabel: '🔄 תחליף ישיר (מעגל 2: ואל בדיה)',
-        distanceFromPrimary: '3.5 ק"מ (שעה ו-45 דק\' עלייה בשביל 20 דרך אגם לגאזואי)',
-        region: 'Alpe di Lagazuoi / San Cassiano',
-        altitude: 1985,
-        url: 'https://www.scotoni.it/',
-        status: 'CLOSED',
-        expectedOpening: 'דצמבר – תחילת ינואר (מייל: info@scotoni.it)',
-        lastChecked: 'לפני זמן קצר',
-        checkMode: 'SCRAPER',
-        keywords: 'Book, Prenota, Disponibile, Camere, Rooms, Request'
-      },
-      {
-        id: 'dibona',
-        name: 'Rifugio Angelo Dibona',
-        cluster: 'LAGAZUOI',
-        isPrimary: false,
-        priorityLabel: '🔄 תחליף (מעגל 3: טופאנה/אבראו)',
-        distanceFromPrimary: '5.5 ק"מ (כשעתיים וחצי הליכה בשבילים 402 ו-404 דרך Forcella Col dei Bos)',
-        region: 'Tofana di Rozes / Cortina',
-        altitude: 2083,
-        url: 'https://rifugiodibona.com/',
-        status: 'CLOSED',
-        expectedOpening: 'סוף נובמבר (נבדק אישית ע"י יובל ✅)',
-        verifiedByYuval: true,
-        lastChecked: 'עודכן ע"י יובל',
-        checkMode: 'SCRAPER',
-        keywords: 'Book, Prenotazioni, Camere, Rooms, Disponibile'
-      },
-      {
-        id: 'giussani',
-        name: 'Rifugio Camillo Giussani',
-        cluster: 'LAGAZUOI',
-        isPrimary: false,
-        priorityLabel: '🔄 תחליף אלפיני (מעגל 3: לב הטופאנה)',
-        distanceFromPrimary: '7.0 ק"מ (כ-3.5 שעות הליכה דרך Col dei Bos ואוכף Fontananegra)',
-        region: 'Tofana / Cortina d\'Ampezzo',
-        altitude: 2580,
-        url: 'https://www.rifugiogiussani.it/',
-        status: 'CLOSED',
-        expectedOpening: 'ינואר – פברואר (בקתת CAI Cortina)',
-        lastChecked: 'לפני זמן קצר',
-        checkMode: 'SCRAPER',
-        keywords: 'Prenota, Booking, Rifugio, Posti letto, Disponibile'
-      },
-
-      // --- CLUSTER 2: AVERAU (8) ---
+      // --- CLUSTER: AVERAU (9 HUTS) ---
       {
         id: 'averau',
         name: 'Rifugio Averau',
@@ -715,11 +601,28 @@
         lastChecked: 'לפני זמן קצר',
         checkMode: 'SCRAPER',
         keywords: 'Prenota, Book, Table, Rooms, Disponibile, Contact'
+      },
+      {
+        id: 'croda_da_lago',
+        name: 'Rifugio Croda da Lago (Palmieri)',
+        cluster: 'AVERAU',
+        isPrimary: false,
+        priorityLabel: '🔄 תחליף ל-Averau (אגם פדרה)',
+        distanceFromPrimary: '7.5 ק"מ (כ-3 שעות הליכה נופית דרך Forcella Ambrizzola ושביל 436/434)',
+        region: 'Lago Federa / Cortina d\'Ampezzo',
+        altitude: 2046,
+        url: 'https://www.crodadalago.it/',
+        status: 'CLOSED',
+        expectedOpening: '1.12.26 (נבדק אישית ע"י יובל ✅)',
+        verifiedByYuval: true,
+        lastChecked: 'עודכן ע"י יובל',
+        checkMode: 'SCRAPER',
+        keywords: 'Prenota, Book, Rooms, Disponibile, Booking'
       }
     ];
 
     let huts = INITIAL_HUTS;
-    safeStorage.set('dolomiti_huts_v22', JSON.stringify(huts));
+    safeStorage.set('dolomiti_huts_v25_averau', JSON.stringify(huts));
 
     let activeClusterFilter = 'ALL';
 
@@ -776,7 +679,7 @@
       if (!container) return;
       const toast = document.createElement('div');
       
-      let border = 'border-teal-400';
+      let border = 'border-purple-400';
       let bg = 'bg-white text-slate-900 shadow-xl';
       if (type === 'success') {
         border = 'border-emerald-500';
@@ -810,7 +713,7 @@
       const item = document.createElement('div');
       
       let color = 'text-slate-800';
-      let badge = '🔵';
+      let badge = '🟣';
       if (level === 'success') {
         color = 'text-emerald-900 font-bold';
         badge = '🟢';
@@ -890,7 +793,7 @@
     });
 
     function saveHuts() {
-      safeStorage.set('dolomiti_huts_v22', JSON.stringify(huts));
+      safeStorage.set('dolomiti_huts_v25_averau', JSON.stringify(huts));
       renderStats();
     }
 
@@ -920,8 +823,7 @@
       const activeMap = {
         'ALL': 'tab-all',
         'PRIMARY_ONLY': 'tab-primary',
-        'LAGAZUOI': 'tab-lagazuoi',
-        'AVERAU': 'tab-averau'
+        'VERIFIED_ONLY': 'tab-verified'
       };
 
       const activeBtn = document.getElementById(activeMap[filterKey]);
@@ -949,8 +851,8 @@
 
       if (activeClusterFilter === 'PRIMARY_ONLY') {
         filtered = filtered.filter(h => h.isPrimary === true);
-      } else if (activeClusterFilter !== 'ALL') {
-        filtered = filtered.filter(h => h.cluster === activeClusterFilter);
+      } else if (activeClusterFilter === 'VERIFIED_ONLY') {
+        filtered = filtered.filter(h => h.verifiedByYuval === true || (h.expectedOpening && h.expectedOpening.includes('יובל')));
       }
 
       if (filtered.length === 0) {
@@ -961,51 +863,39 @@
         if (emptyState) emptyState.classList.add('hidden');
       }
 
-      const clusterOrder = ['LAGAZUOI', 'AVERAU'];
-      let outputHtml = '';
+      const clusterConfig = CLUSTERS_CONFIG.AVERAU;
+      const primaryHut = filtered.find(h => h.isPrimary);
+      const subCount = filtered.filter(h => !h.isPrimary).length;
 
-      clusterOrder.forEach(clusterKey => {
-        const clusterHuts = filtered.filter(h => h.cluster === clusterKey);
-        if (clusterHuts.length === 0) return;
-
-        const clusterConfig = CLUSTERS_CONFIG[clusterKey];
-        if (!clusterConfig) return;
-
-        const primaryHut = clusterHuts.find(h => h.isPrimary);
-        const subCount = clusterHuts.filter(h => !h.isPrimary).length;
-
-        outputHtml += `
-          <div class="rounded-3xl p-5 sm:p-6 ${clusterConfig.themeClasses.wrapper} shadow-md transition-all">
-            
-            <!-- Cluster Header Banner -->
-            <div class="rounded-2xl p-4 sm:p-5 ${clusterConfig.themeClasses.headerBg} shadow-sm mb-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
-              <div>
-                <div class="flex items-center gap-2">
-                  <h2 class="text-lg sm:text-xl font-black font-heading tracking-tight">${clusterConfig.name}</h2>
-                  <span class="text-xs px-2.5 py-0.5 rounded-full bg-white/20 text-white font-bold backdrop-blur-sm">
-                    ${clusterHuts.length} בקתות
-                  </span>
-                </div>
-                <p class="text-xs sm:text-sm text-white/90 mt-1 max-w-3xl leading-relaxed font-medium">
-                  ${clusterConfig.description}
-                </p>
+      container.innerHTML = `
+        <div class="rounded-3xl p-5 sm:p-6 ${clusterConfig.themeClasses.wrapper} shadow-md transition-all">
+          
+          <!-- Cluster Header Banner -->
+          <div class="rounded-2xl p-4 sm:p-5 ${clusterConfig.themeClasses.headerBg} shadow-sm mb-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-lg sm:text-xl font-black font-heading tracking-tight">${clusterConfig.name}</h2>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-white/20 text-white font-bold backdrop-blur-sm">
+                  ${filtered.length} בקתות
+                </span>
               </div>
-
-              <div class="shrink-0 flex items-center gap-2">
-                ${primaryHut ? `<span class="text-xs bg-amber-400 text-amber-950 font-black px-3 py-1 rounded-xl shadow-sm">👑 יעד ראשי: ${primaryHut.name}</span>` : ''}
-                ${subCount > 0 ? `<span class="text-xs bg-white/20 text-white font-bold px-2.5 py-1 rounded-xl">${subCount} תחליפים</span>` : ''}
-              </div>
+              <p class="text-xs sm:text-sm text-white/90 mt-1 max-w-3xl leading-relaxed font-medium">
+                ${clusterConfig.description}
+              </p>
             </div>
 
-            <!-- Huts Grid inside this specific cluster -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              ${clusterHuts.map(h => renderHutCard(h, clusterConfig)).join('')}
+            <div class="shrink-0 flex items-center gap-2">
+              ${primaryHut ? `<span class="text-xs bg-amber-400 text-amber-950 font-black px-3 py-1 rounded-xl shadow-sm">👑 יעד ראשי: ${primaryHut.name}</span>` : ''}
+              ${subCount > 0 ? `<span class="text-xs bg-white/20 text-white font-bold px-2.5 py-1 rounded-xl">${subCount} תחליפים</span>` : ''}
             </div>
           </div>
-        `;
-      });
 
-      container.innerHTML = outputHtml;
+          <!-- Huts Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${filtered.map(h => renderHutCard(h, clusterConfig)).join('')}
+          </div>
+        </div>
+      `;
     }
 
     function renderHutCard(h, clusterConfig) {
@@ -1086,7 +976,7 @@
                 ? 'bg-slate-800/95 border-rose-900/60 text-slate-200'
                 : isPrimary 
                 ? 'bg-amber-100/90 border-amber-300 text-amber-950' 
-                : 'bg-sky-50 border-sky-300 text-sky-950'
+                : 'bg-purple-100/80 border-purple-300 text-purple-950'
             }">
               <span class="text-base shrink-0">${isFull ? '🚫' : isPrimary ? '🎯' : '📏'}</span>
               <div class="text-xs leading-snug">
@@ -1140,7 +1030,7 @@
               <button onclick="openHutWebsite('${h.url}', '${h.name.replace(/'/g, "\\'")}')" class="col-span-1 px-2.5 py-2 rounded-xl text-white text-xs font-bold transition text-center flex items-center justify-center gap-1 shadow-md ${
                 isFull
                   ? 'bg-rose-700 hover:bg-rose-800'
-                  : 'bg-teal-700 hover:bg-teal-800'
+                  : 'bg-purple-800 hover:bg-purple-900'
               }">
                 <span>🔗</span> אתר
               </button>
@@ -1148,7 +1038,7 @@
 
             <!-- Edit / Delete links -->
             <div class="flex justify-between items-center mt-2 px-1">
-              <button onclick="editHut('${h.id}')" class="text-[11px] font-bold underline ${isFull ? 'text-rose-400 hover:text-rose-300' : 'text-teal-800 hover:text-teal-950'}">ערוך בקתה וצפי</button>
+              <button onclick="editHut('${h.id}')" class="text-[11px] font-bold underline ${isFull ? 'text-rose-400 hover:text-rose-300' : 'text-purple-800 hover:text-purple-950'}">ערוך בקתה וצפי</button>
               <button onclick="deleteHut('${h.id}')" class="text-[11px] text-rose-400 hover:text-rose-300 font-bold">הסר</button>
             </div>
           </div>
@@ -1217,7 +1107,7 @@
       document.getElementById('hut-cluster').value = 'AVERAU';
       document.getElementById('hut-is-primary').value = 'false';
       document.getElementById('hut-distance').value = '';
-      document.getElementById('hut-expected-opening').value = 'דצמבר – ינואר';
+      document.getElementById('hut-expected-opening').value = 'תחילת ינואר';
       document.getElementById('modal-hut-title').innerText = '➕ הוספת בקתה חדשה לניטור';
       openModal('modal-hut');
     }
@@ -1233,7 +1123,7 @@
       document.getElementById('hut-distance').value = hut.distanceFromPrimary || '';
       document.getElementById('hut-region').value = hut.region;
       document.getElementById('hut-altitude').value = hut.altitude || '';
-      document.getElementById('hut-expected-opening').value = hut.expectedOpening || 'דצמבר – ינואר';
+      document.getElementById('hut-expected-opening').value = hut.expectedOpening || 'תחילת ינואר';
       document.getElementById('hut-url').value = hut.url;
       document.getElementById('hut-keywords').value = hut.keywords;
 
@@ -1249,7 +1139,7 @@
       const isPrimary = document.getElementById('hut-is-primary').value === 'true';
       const distanceFromPrimary = document.getElementById('hut-distance').value.trim() || (isPrimary ? 'בקתת היעד הראשית (0 ק"מ)' : 'מחוברת באשכול');
       const region = document.getElementById('hut-region').value.trim();
-      const altitude = parseInt(document.getElementById('hut-altitude').value) || 1650;
+      const altitude = parseInt(document.getElementById('hut-altitude').value) || 2200;
       const expectedOpening = document.getElementById('hut-expected-opening').value.trim() || 'דצמבר – ינואר';
       const url = document.getElementById('hut-url').value.trim();
       const keywords = document.getElementById('hut-keywords').value.trim();
@@ -1269,7 +1159,7 @@
           hut.expectedOpening = expectedOpening;
           hut.url = url;
           hut.keywords = keywords;
-          addActivityLog(`עודכנה בקתת ${name} באשכול ${cluster}`, 'info');
+          addActivityLog(`עודכנה בקתת ${name} באשכול אבראו`, 'info');
         }
       } else {
         const newHut = {
@@ -1289,7 +1179,7 @@
           lastChecked: 'נוסף עכשיו'
         };
         huts.unshift(newHut);
-        addActivityLog(`נוספה בקתה חדשה: ${name} (אשכול: ${cluster})`, 'success');
+        addActivityLog(`נוספה בקתה חדשה: ${name} (אשכול אבראו)`, 'success');
       }
 
       saveHuts();
@@ -1371,7 +1261,7 @@
           
           playNotificationChime();
           showToast(`הרשמה פתוחה זוהתה ב-${hut.name}!`, 'urgent');
-          sendDesktopNotification(`הרשמה פתוחה בדולומיטים!`, `נפתחה ההרשמה לבקתת ${hut.name}! לחץ כאן להזמנה.`);
+          sendDesktopNotification(`הרשמה פתוחה באשכול אבראו!`, `נפתחה ההרשמה לבקתת ${hut.name}! לחץ כאן להזמנה.`);
           
           sendNotificationEmail(
             `🚨 נפתחה הרשמה לבקתת ${hut.name} (${hut.priorityLabel})!`,
@@ -1409,7 +1299,7 @@
       if (btn) btn.disabled = true;
       if (spinner) spinner.classList.remove('hidden');
       if (text) text.innerText = 'מבצע סריקה...';
-      addActivityLog('החלה סריקה כוללת של 14 הבקתות באשכולות 1 ו-2...', 'info');
+      addActivityLog('החלה סריקה כוללת של 9 הבקתות באשכול אבראו...', 'info');
 
       for (const hut of huts) {
         await checkSingleHut(hut.id);
@@ -1418,8 +1308,8 @@
 
       if (btn) btn.disabled = false;
       if (spinner) spinner.classList.add('hidden');
-      if (text) text.innerText = 'סרוק את כל 14 הבקתות';
-      showToast('סריקת 14 הבקתות באשכולות 1 ו-2 הסתיימה בהצלחה!', 'success');
+      if (text) text.innerText = 'סרוק את כל 9 הבקתות';
+      showToast('סריקת 9 הבקתות באשכול אבראו הסתיימה בהצלחה!', 'success');
       remainingTimerSeconds = checkIntervalSeconds;
     }
 
@@ -1502,7 +1392,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             chat_id: chatId,
-            text: '🏔️ *בדיקת מערכת Dolomiti Rifugi Radar!*\nהבוט מחובר וישלח התראות עבור אשכולות 1 ו-2.',
+            text: '🏔️ *בדיקת מערכת Dolomiti Rifugi Radar!*\nהבוט מחובר וישלח התראות עבור אשכול אבראו.',
             parse_mode: 'Markdown'
           })
         });
@@ -1573,8 +1463,8 @@
       showToast(`שולח מייל בדיקה ל-${emailInput}...`, 'info');
       addActivityLog(`שולח מייל בדיקה לכתובת: ${emailInput}`, 'info');
 
-      const subject = "🏔️ בדיקת התראה: מערכת ניטור אשכולות בדולומיטים מחוברת!";
-      const body = `היי יובל,\n\nזהו מייל בדיקה לאישור חיבור מערכת ההתראות עבור בקתות בדולומיטים.\n\nהבקתות מאורגנות לפי 2 הבחירות הראשיות שלך:\n1. אשכול 1: לגאזואי (Lagazuoi + 5 תחליפים)\n2. אשכול 2: אבראו (Averau + 7 תחליפים)\n\nמועד הבדיקה: ${new Date().toLocaleString('he-IL')}\nכתובת יעד: ${emailInput}`;
+      const subject = "🏔️ בדיקת התראה: מערכת ניטור אשכול אבראו מחוברת!";
+      const body = `היי יובל,\n\nזהו מייל בדיקה לאישור חיבור מערכת ההתראות עבור בקתות בדולומיטים.\n\nהבקתות מאורגנות סביב בקתת היעד הראשית שלך:\n- אשכול אבראו: Rifugio Averau + 8 תחליפים גיאוגרפיים\n\nמועד הבדיקה: ${new Date().toLocaleString('he-IL')}\nכתובת יעד: ${emailInput}`;
 
       let sent = false;
       if (keyInput) {
@@ -1724,7 +1614,7 @@ if __name__ == "__main__":
     main()`;
 
       const yamlCode = `# .github/workflows/monitor.yml
-name: Dolomiti Rifugi 24/7 Monitor
+name: Dolomiti Rifugi 24/7 Monitor (Averau Cluster)
 
 on:
   schedule:
@@ -1763,6 +1653,7 @@ jobs:
     }
 
     window.openEmailModal = openEmailModal;
+    window.saveEmailSettings = safeStorage.set;
     window.saveEmailSettings = saveEmailSettings;
     window.sendTestEmail = sendTestEmail;
     window.sendNotificationEmail = sendNotificationEmail;
@@ -1793,7 +1684,7 @@ jobs:
       remainingTimerSeconds--;
       if (remainingTimerSeconds <= 0) {
         remainingTimerSeconds = checkIntervalSeconds;
-        addActivityLog('טיימר אוטומטי: מתבצעת סריקת רקע...', 'info');
+        addActivityLog('טיימר אוטומטי: מתבצעת סריקת רקע באשכול אבראו...', 'info');
         checkAllHuts();
       }
       const mins = Math.floor(remainingTimerSeconds / 60).toString().padStart(2, '0');
@@ -1807,7 +1698,7 @@ jobs:
     function initApp() {
       renderStats();
       renderHuts();
-      addActivityLog('מערכת הדולומיטים הופעלה: אשכולות 1 ו-2 (14 בקתות ממוקדות).', 'info');
+      addActivityLog('מערכת הדולומיטים הופעלה: ממוקדת באשכול אבראו (9 בקתות).', 'info');
     }
 
     if (document.readyState === 'loading') {
