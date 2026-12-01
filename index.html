@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dolomiti Rifugi Radar | מעקב שעתי - Rifugio Croda da Lago</title>
+  <title>Dolomiti Rifugi Radar | מעקב שעתי - אשכול אבראו (10 בקתות)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Heebo & Assistant -->
@@ -68,9 +68,9 @@
               <h1 class="text-xl sm:text-2xl font-black font-heading tracking-tight text-slate-950">
                 Dolomiti Rifugi Radar
               </h1>
-              <span class="text-xs px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-950 border border-purple-300 font-bold">יעד בלעדי: Croda da Lago (בדיקה כל שעה ⏱️)</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-950 border border-purple-300 font-bold">אשכול אבראו (10 בקתות • בדיקה כל שעה ⏱️)</span>
             </div>
-            <p class="text-xs text-slate-600 font-medium hidden sm:block">ניטור אוטומטי מדי שעה לפתיחת ההרשמה ב-Rifugio Croda da Lago (Palmieri) - אגם פדרה</p>
+            <p class="text-xs text-slate-600 font-medium hidden sm:block">ניטור אוטומטי מדי שעה לפתיחת ההרשמה בבקתת היעד Rifugio Averau ו-9 תחליפיה הישירים</p>
           </div>
         </div>
 
@@ -111,8 +111,8 @@
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       <div class="bg-slate-200 border-2 border-slate-400 rounded-2xl p-4 sm:p-5 flex items-center justify-between shadow-sm">
         <div>
-          <span class="text-xs sm:text-sm text-slate-800 font-bold block">בקתה במעקב בלעדי</span>
-          <span id="stat-total" class="text-2xl sm:text-3xl font-black text-slate-950 mt-1 block">1</span>
+          <span class="text-xs sm:text-sm text-slate-800 font-bold block">סה"כ בקתות במעקב</span>
+          <span id="stat-total" class="text-2xl sm:text-3xl font-black text-slate-950 mt-1 block">10</span>
         </div>
         <div class="w-12 h-12 rounded-xl bg-slate-300 border border-slate-400 flex items-center justify-center text-xl text-slate-900 shadow-inner">
           📍
@@ -131,8 +131,8 @@
 
       <div class="bg-amber-100 border-2 border-amber-500 rounded-2xl p-4 sm:p-5 flex items-center justify-between shadow-sm">
         <div>
-          <span class="text-xs sm:text-sm text-amber-950 font-bold block">ממתינה לפתיחה</span>
-          <span id="stat-closed" class="text-2xl sm:text-3xl font-black text-amber-950 mt-1 block">1</span>
+          <span class="text-xs sm:text-sm text-amber-950 font-bold block">ממתינות לפתיחה</span>
+          <span id="stat-closed" class="text-2xl sm:text-3xl font-black text-amber-950 mt-1 block">9</span>
         </div>
         <div class="w-12 h-12 rounded-xl bg-amber-200 border border-amber-400 flex items-center justify-center text-xl text-amber-950 shadow-inner">
           ⏳
@@ -162,7 +162,7 @@
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
               <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
             </svg>
-            <span id="text-check-all">בדוק את Croda da Lago עכשיו</span>
+            <span id="text-check-all">סרוק את כל 10 הבקתות</span>
             <span>⚡</span>
           </button>
 
@@ -191,9 +191,12 @@
 
       <!-- Bottom Row: Filter Tabs -->
       <div class="flex items-center gap-1.5 flex-wrap pt-0.5">
-        <span class="text-xs font-black text-slate-700 ml-2">תצוגה:</span>
+        <span class="text-xs font-black text-slate-700 ml-2">סינון תצוגה:</span>
         <button onclick="setClusterFilter('ALL')" id="tab-all" class="cluster-tab px-3 py-1.5 rounded-xl text-xs font-black transition border bg-slate-800 text-white border-slate-900 shadow-sm">
-          👑 Rifugio Croda da Lago (Palmieri)
+          🟣 כל 10 הבקתות באשכול אבראו
+        </button>
+        <button onclick="setClusterFilter('PRIMARY_ONLY')" id="tab-primary" class="cluster-tab px-3 py-1.5 rounded-xl text-xs font-black transition border bg-amber-50 hover:bg-amber-100 text-amber-950 border-amber-300">
+          👑 יעד ראשי (Averau)
         </button>
         <button onclick="setClusterFilter('VERIFIED_ONLY')" id="tab-verified" class="cluster-tab px-3 py-1.5 rounded-xl text-xs font-black transition border bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border-emerald-300">
           ✨ נבדק אישית ע"י יובל
@@ -377,7 +380,7 @@
         <span>⚙️</span> הפעלה אוטומטית 24/7 בענן בחינם
       </h3>
       <p class="text-xs text-slate-600 mb-4 leading-relaxed font-medium">
-        סקריפט Python ו-GitHub Actions המוכנים לריצה בענן לשליחת התראות ל-kzyuval@gmail.com עבור 9 הבקתות באשכול אבראו.
+        סקריפט Python ו-GitHub Actions המוכנים לריצה בענן לשליחת התראות ל-kzyuval@gmail.com עבור 10 הבקתות באשכול אבראו.
       </p>
 
       <div class="space-y-4">
@@ -448,9 +451,9 @@
     const CLUSTERS_CONFIG = {
       AVERAU: {
         id: 'AVERAU',
-        name: 'מעקב בלעדי: Rifugio Croda da Lago (Palmieri)',
-        badge: '👑 יעד ראשי בלעדי',
-        description: 'שפת אגם פדרה (Lago Federa / קורטינה ד\'אמפצו), גובה 2,046 מ\'. המערכת מבצעת בדיקה אוטומטית מדי שעה (כל 60 דקות) לזיהוי פתיחת ההרשמה.',
+        name: 'אשכול אבראו (5 Torri / Passo Giau / Lago Federa)',
+        badge: '🟣 אשכול אבראו (10 בקתות)',
+        description: 'בקתת היעד הראשית Rifugio Averau ו-9 התחליפים הגיאוגרפיים הישירים סביב רכס נובולאו, 5 Torri, מעבר ג\'יאו ועמק פדרה.',
         themeClasses: {
           wrapper: 'bg-purple-50/90 border-2 border-purple-400',
           headerBg: 'bg-gradient-to-r from-purple-800 to-indigo-800 text-white',
@@ -462,12 +465,141 @@
 
     const INITIAL_HUTS = [
       {
+        id: 'averau',
+        name: 'Rifugio Averau',
+        cluster: 'AVERAU',
+        isPrimary: true,
+        priorityLabel: '👑 בחירה ראשונה (יעד ראשי)',
+        distanceFromPrimary: 'בקתת היעד הראשית • מעבר פורצ\'לה נובולאו (2,413 מ\')',
+        region: 'Forcella Nuvolau / Cortina',
+        altitude: 2413,
+        url: 'https://www.rifugioaverau.it/',
+        status: 'CLOSED',
+        expectedOpening: 'ינואר – פברואר',
+        lastChecked: 'עכשיו',
+        checkMode: 'SCRAPER',
+        keywords: 'Prenota, Book, Rooms, Disponibile, Booking, Prenotazioni aperte'
+      },
+      {
+        id: 'nuvolau',
+        name: 'Rifugio Nuvolau',
+        cluster: 'AVERAU',
+        isPrimary: false,
+        priorityLabel: '🔄 תחליף 1 (25 דק\' בעלייה)',
+        distanceFromPrimary: '1.2 ק"מ (25 דקות הליכה בשביל 439, עלייה של 162 מ\' על הרכס)',
+        region: 'Cima Nuvolau / Cortina',
+        altitude: 2575,
+        url: 'https://www.rifugionuvolau.it/',
+        status: 'CLOSED',
+        expectedOpening: 'תחילת ינואר (נבדק אישית ע"י יובל ✅)',
+        verifiedByYuval: true,
+        lastChecked: 'עכשיו',
+        checkMode: 'SCRAPER',
+        keywords: 'Prenota, Book, Disponibile, Booking'
+      },
+      {
+        id: 'scoiattoli',
+        name: 'Rifugio Scoiattoli',
+        cluster: 'AVERAU',
+        isPrimary: false,
+        priorityLabel: '🔄 תחליף 2 (20 דק\' בירידה)',
+        distanceFromPrimary: '1.0 ק"מ (20 דקות הליכה בשביל 439, ירידה של 158 מ\' למרגלות ה-5 Torri)',
+        region: '5 Torri / Cortina',
+        altitude: 2255,
+        url: 'https://www.rifugioscoiattoli.it/',
+        status: 'CLOSED',
+        expectedOpening: 'ינואר',
+        lastChecked: 'עכשיו',
+        checkMode: 'SCRAPER',
+        keywords: 'Prenota, Book, Disponibile, Booking'
+      },
+      {
+        id: '5torri',
+        name: 'Rifugio 5 Torri',
+        cluster: 'AVERAU',
+        isPrimary: false,
+        priorityLabel: '🔄 תחליף 3 (למרגלות המגדלים)',
+        distanceFromPrimary: '1.8 ק"מ (35–40 דקות הליכה בשבילים 439 ו-440)',
+        region: '5 Torri / Cortina',
+        altitude: 2137,
+        url: 'https://www.rifugio5torri.it/',
+        status: 'CLOSED',
+        expectedOpening: 'ינואר – מרץ',
+        lastChecked: 'עכשיו',
+        checkMode: 'SCRAPER',
+        keywords: 'Prenota, Book, Disponibile, Booking'
+      },
+      {
+        id: 'fedare',
+        name: 'Rifugio Fedare',
+        cluster: 'AVERAU',
+        isPrimary: false,
+        priorityLabel: '🔄 תחליף 4 (רכבל ישיר לאבראו)',
+        distanceFromPrimary: '2.2 ק"מ (45–50 דק\' ברגל בשביל 464, או 8 דק\' ברכבל כיסאות ישיר למרפסת)',
+        region: 'Passo Giau (צד דרומי)',
+        altitude: 2000,
+        url: 'https://www.rifugiofedare.it/',
+        status: 'CLOSED',
+        expectedOpening: 'דצמבר – ינואר',
+        lastChecked: 'עכשיו',
+        checkMode: 'SCRAPER',
+        keywords: 'Prenota, Book, Disponibile, Booking'
+      },
+      {
+        id: 'berghotel_giau',
+        name: 'Berghotel Passo Giau',
+        cluster: 'AVERAU',
+        isPrimary: false,
+        priorityLabel: '🔄 תחליף 5 (מעבר ג\'יאו)',
+        distanceFromPrimary: '3.8 ק"מ (שעה ו-20 דקות הליכה נופית בשביל 452/464)',
+        region: 'Passo Giau',
+        altitude: 2236,
+        url: 'https://www.passogiau.it/',
+        status: 'CLOSED',
+        expectedOpening: 'נובמבר – דצמבר',
+        lastChecked: 'עכשיו',
+        checkMode: 'SCRAPER',
+        keywords: 'Prenota, Book, Disponibile, Booking'
+      },
+      {
+        id: 'malga_giau',
+        name: 'Malga Giau',
+        cluster: 'AVERAU',
+        isPrimary: false,
+        priorityLabel: '🔄 תחליף 6 (עמק ג\'יאו)',
+        distanceFromPrimary: '4.8 ק"מ (כשעתיים הליכה בשביל 436/452, או 8 דק\' נסיעה לרכבל פדארה)',
+        region: 'Passo Giau / Selva di Cadore',
+        altitude: 1900,
+        url: 'https://www.malgagiau.it/',
+        status: 'FULL',
+        expectedOpening: '🚫 תפוסה מלאה (Fully Booked)',
+        lastChecked: 'עכשיו',
+        checkMode: 'SCRAPER',
+        keywords: 'Prenota, Book, Disponibile, Booking'
+      },
+      {
+        id: 'piezza_aurelio',
+        name: 'Rifugio Piezza - Da Aurelio',
+        cluster: 'AVERAU',
+        isPrimary: false,
+        priorityLabel: '🔄 תחליף 7 (מעבר ג\'יאו)',
+        distanceFromPrimary: '3.2 ק"מ (כשעה ו-10 דק\' הליכה בשביל 452/464, או 5 דק\' נסיעה לרכבל פדארה)',
+        region: 'Passo Giau / Colle Santa Lucia',
+        altitude: 2175,
+        url: 'https://www.da-aurelio.it/',
+        status: 'CLOSED',
+        expectedOpening: 'נובמבר – דצמבר',
+        lastChecked: 'עכשיו',
+        checkMode: 'SCRAPER',
+        keywords: 'Prenota, Book, Disponibile, Booking'
+      },
+      {
         id: 'croda_da_lago',
         name: 'Rifugio Croda da Lago (Palmieri)',
         cluster: 'AVERAU',
-        isPrimary: true,
-        priorityLabel: '👑 בקתת היעד הבלעדית (מעקב שעתי)',
-        distanceFromPrimary: 'בקתת היעד הראשית • Lago Federa (2,046 מ\')',
+        isPrimary: false,
+        priorityLabel: '🔄 תחליף 8 (אגם פדרה)',
+        distanceFromPrimary: '7.5 ק"מ (כ-3 שעות הליכה פנורמית דרך Forcella Ambrizzola ושביל 436/434)',
         region: 'Lago Federa / Cortina d\'Ampezzo',
         altitude: 2046,
         url: 'https://www.crodadalago.it/',
@@ -477,11 +609,27 @@
         lastChecked: 'עכשיו',
         checkMode: 'SCRAPER',
         keywords: 'Prenota, Book, Rooms, Disponibile, Booking, Prenotazioni aperte'
+      },
+      {
+        id: 'malga_federa',
+        name: 'Malga Federa',
+        cluster: 'AVERAU',
+        isPrimary: false,
+        priorityLabel: '🔄 תחליף 9 (עמק פדרה)',
+        distanceFromPrimary: '9.2 ק"מ (כ-3.5 שעות הליכה דרך Forcella Ambrizzola ואגם פדרה בשביל 432/434, או גישה ברכב שטח)',
+        region: 'Val Federa / Cortina d\'Ampezzo',
+        altitude: 1816,
+        url: 'https://www.malgafedera.it/',
+        status: 'CLOSED',
+        expectedOpening: 'ינואר – פברואר',
+        lastChecked: 'עכשיו',
+        checkMode: 'SCRAPER',
+        keywords: 'Prenota, Book, Rooms, Disponibile, Booking, Prenotazioni'
       }
     ];
 
     let huts = INITIAL_HUTS;
-    safeStorage.set('dolomiti_huts_v26_croda_only', JSON.stringify(huts));
+    safeStorage.set('dolomiti_huts_v28_averau10', JSON.stringify(huts));
 
     let activeClusterFilter = 'ALL';
 
@@ -653,7 +801,7 @@
     });
 
     function saveHuts() {
-      safeStorage.set('dolomiti_huts_v26_croda_only', JSON.stringify(huts));
+      safeStorage.set('dolomiti_huts_v28_averau10', JSON.stringify(huts));
       renderStats();
     }
 
@@ -707,9 +855,9 @@
         const matchSearch = textSearch.includes(search);
         const matchStatus = statusFilter === 'ALL' || h.status === statusFilter;
         return matchSearch && matchStatus;
-      });
-
-      if (activeClusterFilter === 'VERIFIED_ONLY') {
+      if (activeClusterFilter === 'PRIMARY_ONLY') {
+        filtered = filtered.filter(h => h.isPrimary === true);
+      } else if (activeClusterFilter === 'VERIFIED_ONLY') {
         filtered = filtered.filter(h => h.verifiedByYuval === true || (h.expectedOpening && h.expectedOpening.includes('יובל')));
       }
 
@@ -1156,8 +1304,8 @@
 
       if (btn) btn.disabled = true;
       if (spinner) spinner.classList.remove('hidden');
-      if (text) text.innerText = 'בודק כעת...';
-      addActivityLog('מתבצעת בדיקה אוטומטית עבור Rifugio Croda da Lago...', 'info');
+      if (text) text.innerText = 'סורק כעת...';
+      addActivityLog('מתבצעת סריקה אוטומטית עבור כל 10 הבקתות באשכול אבראו...', 'info');
 
       for (const hut of huts) {
         await checkSingleHut(hut.id);
@@ -1166,8 +1314,8 @@
 
       if (btn) btn.disabled = false;
       if (spinner) spinner.classList.add('hidden');
-      if (text) text.innerText = 'בדוק את Croda da Lago עכשיו';
-      showToast('בדיקת Rifugio Croda da Lago הושלמה!', 'success');
+      if (text) text.innerText = 'סרוק את כל 10 הבקתות';
+      showToast('סריקת כל 10 הבקתות הושלמה!', 'success');
       remainingTimerSeconds = checkIntervalSeconds;
     }
 
@@ -1472,7 +1620,7 @@ if __name__ == "__main__":
     main()`;
 
       const yamlCode = `# .github/workflows/monitor.yml
-name: Croda da Lago Hourly Monitor (24/7)
+name: Averau Cluster Hourly Monitor (24/7)
 
 on:
   schedule:
@@ -1543,7 +1691,7 @@ jobs:
       remainingTimerSeconds--;
       if (remainingTimerSeconds <= 0) {
         remainingTimerSeconds = checkIntervalSeconds;
-        addActivityLog('⏱️ בדיקה שעתית אוטומטית: בודק את Rifugio Croda da Lago...', 'info');
+        addActivityLog('⏱️ בדיקה שעתית אוטומטית: סורק את כל 10 הבקתות באשכול אבראו...', 'info');
         checkAllHuts();
       }
       const mins = Math.floor(remainingTimerSeconds / 60).toString().padStart(2, '0');
@@ -1557,9 +1705,7 @@ jobs:
     function initApp() {
       renderStats();
       renderHuts();
-      addActivityLog('מערכת המעקב הוגדרה בלעדית עבור Rifugio Croda da Lago (סריקה אוטומטית מדי שעה).', 'info');
-      // Run an immediate initial check upon loading
-      setTimeout(() => checkSingleHut('croda_da_lago'), 800);
+      addActivityLog('מערכת המעקב הוגדרה עבור אשכול אבראו המלא (10 בקתות כולל Malga Federa • בדיקה אוטומטית כל שעה).', 'info');
     }
 
     if (document.readyState === 'loading') {
