@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dolomiti Rifugi Radar | מעקב שעתי - אשכול אבראו (10 בקתות)</title>
+  <title>Dolomiti Rifugi Radar | מעקב שעתי - אשכול אבראו (11 בקתות)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Heebo & Assistant -->
@@ -68,9 +68,9 @@
               <h1 class="text-xl sm:text-2xl font-black font-heading tracking-tight text-slate-950">
                 Dolomiti Rifugi Radar
               </h1>
-              <span class="text-xs px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-950 border border-purple-300 font-bold">אשכול אבראו (10 בקתות • בדיקה כל שעה ⏱️)</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-950 border border-purple-300 font-bold">אשכול אבראו (11 בקתות • בדיקה כל שעה ⏱️)</span>
             </div>
-            <p class="text-xs text-slate-600 font-medium hidden sm:block">ניטור אוטומטי מדי שעה לפתיחת ההרשמה בבקתת היעד Rifugio Averau ו-9 תחליפיה הישירים</p>
+            <p class="text-xs text-slate-600 font-medium hidden sm:block">ניטור אוטומטי מדי שעה לפתיחת ההרשמה בבקתת היעד Rifugio Averau ו-10 תחליפיה הישירים</p>
           </div>
         </div>
 
@@ -112,7 +112,7 @@
       <div class="bg-slate-200 border-2 border-slate-400 rounded-2xl p-4 sm:p-5 flex items-center justify-between shadow-sm">
         <div>
           <span class="text-xs sm:text-sm text-slate-800 font-bold block">סה"כ בקתות במעקב</span>
-          <span id="stat-total" class="text-2xl sm:text-3xl font-black text-slate-950 mt-1 block">10</span>
+          <span id="stat-total" class="text-2xl sm:text-3xl font-black text-slate-950 mt-1 block">11</span>
         </div>
         <div class="w-12 h-12 rounded-xl bg-slate-300 border border-slate-400 flex items-center justify-center text-xl text-slate-900 shadow-inner">
           📍
@@ -132,7 +132,7 @@
       <div class="bg-amber-100 border-2 border-amber-500 rounded-2xl p-4 sm:p-5 flex items-center justify-between shadow-sm">
         <div>
           <span class="text-xs sm:text-sm text-amber-950 font-bold block">ממתינות לפתיחה</span>
-          <span id="stat-closed" class="text-2xl sm:text-3xl font-black text-amber-950 mt-1 block">9</span>
+          <span id="stat-closed" class="text-2xl sm:text-3xl font-black text-amber-950 mt-1 block">10</span>
         </div>
         <div class="w-12 h-12 rounded-xl bg-amber-200 border border-amber-400 flex items-center justify-center text-xl text-amber-950 shadow-inner">
           ⏳
@@ -162,7 +162,7 @@
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
               <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
             </svg>
-            <span id="text-check-all">סרוק את כל 10 הבקתות</span>
+            <span id="text-check-all">סרוק את כל 11 הבקתות</span>
             <span>⚡</span>
           </button>
 
@@ -193,7 +193,7 @@
       <div class="flex items-center gap-1.5 flex-wrap pt-0.5">
         <span class="text-xs font-black text-slate-700 ml-2">סינון תצוגה:</span>
         <button onclick="setClusterFilter('ALL')" id="tab-all" class="cluster-tab px-3 py-1.5 rounded-xl text-xs font-black transition border bg-slate-800 text-white border-slate-900 shadow-sm">
-          🟣 כל 10 הבקתות באשכול אבראו
+          🟣 כל 11 הבקתות באשכול אבראו
         </button>
         <button onclick="setClusterFilter('PRIMARY_ONLY')" id="tab-primary" class="cluster-tab px-3 py-1.5 rounded-xl text-xs font-black transition border bg-amber-50 hover:bg-amber-100 text-amber-950 border-amber-300">
           👑 יעד ראשי (Averau)
@@ -451,9 +451,9 @@
     const CLUSTERS_CONFIG = {
       AVERAU: {
         id: 'AVERAU',
-        name: 'אשכול אבראו (5 Torri / Passo Giau / Lago Federa)',
-        badge: '🟣 אשכול אבראו (10 בקתות)',
-        description: 'בקתת היעד הראשית Rifugio Averau ו-9 התחליפים הגיאוגרפיים הישירים סביב רכס נובולאו, 5 Torri, מעבר ג\'יאו ועמק פדרה.',
+        name: 'אשכול אבראו (5 Torri / Passo Giau / Val Fiorentina)',
+        badge: '🟣 אשכול אבראו (11 בקתות)',
+        description: 'בקתת היעד הראשית Rifugio Averau ו-10 התחליפים הגיאוגרפיים הישירים סביב רכס נובולאו, 5 Torri, מעבר ג\'יאו, עמק פדרה והר פרטאצה.',
         themeClasses: {
           wrapper: 'bg-purple-50/90 border-2 border-purple-400',
           headerBg: 'bg-gradient-to-r from-purple-800 to-indigo-800 text-white',
@@ -625,13 +625,31 @@
         lastChecked: 'עכשיו',
         checkMode: 'SCRAPER',
         keywords: 'Prenota, Book, Rooms, Disponibile, Booking, Prenotazioni'
+      },
+      {
+        id: 'rifugio_belvedere_fertazza',
+        name: 'Rifugio / Ristoro Belvedere (Cima Fertazza)',
+        cluster: 'AVERAU',
+        isPrimary: false,
+        priorityLabel: '🔄 תחליף 10 (פסגת פרטאצה / Val Fiorentina)',
+        distanceFromPrimary: '8.5 ק"מ (כ-3 שעות הליכה דרך Passo Giau ושביל 466/568, או רכבל מ-Pescul / Selva di Cadore)',
+        region: 'Cima Fertazza / Val Fiorentina (Selva di Cadore)',
+        altitude: 2080,
+        url: 'https://valfiorentinadolomiti.it/en/ristoro-belvedere/winter/Belvedere-a-360-gradi.html',
+        status: 'CLOSED',
+        expectedOpening: 'אביב / קיץ (מייל: ristorobelvedere@gmail.com)',
+        lastChecked: 'עכשיו',
+        checkMode: 'SCRAPER',
+        keywords: 'Prenota, Book, Rooms, Disponibile, Booking, Summer, In Summer'
       }
     ];
 
     let huts = INITIAL_HUTS;
-    safeStorage.set('dolomiti_huts_v28_averau10', JSON.stringify(huts));
+    safeStorage.set('dolomiti_huts_v29_averau11', JSON.stringify(huts));
 
     let activeClusterFilter = 'ALL';
+    const checkIntervalSeconds = 3600;
+    let remainingTimerSeconds = checkIntervalSeconds;
 
     let telegramSettings = {
       token: safeStorage.get('tg_token') || '',
@@ -642,10 +660,6 @@
       targetEmail: safeStorage.get('target_email') || 'kzyuval@gmail.com',
       apiKey: safeStorage.get('email_api_key') || ''
     };
-
-    // Hourly automatic check (60 minutes = 3600 seconds)
-    let checkIntervalSeconds = 60 * 60;
-    let remainingTimerSeconds = checkIntervalSeconds;
 
     let audioCtx = null;
     function playNotificationChime() {
@@ -801,7 +815,7 @@
     });
 
     function saveHuts() {
-      safeStorage.set('dolomiti_huts_v28_averau10', JSON.stringify(huts));
+      safeStorage.set('dolomiti_huts_v29_averau11', JSON.stringify(huts));
       renderStats();
     }
 
@@ -855,6 +869,8 @@
         const matchSearch = textSearch.includes(search);
         const matchStatus = statusFilter === 'ALL' || h.status === statusFilter;
         return matchSearch && matchStatus;
+      });
+
       if (activeClusterFilter === 'PRIMARY_ONLY') {
         filtered = filtered.filter(h => h.isPrimary === true);
       } else if (activeClusterFilter === 'VERIFIED_ONLY') {
@@ -1305,7 +1321,7 @@
       if (btn) btn.disabled = true;
       if (spinner) spinner.classList.remove('hidden');
       if (text) text.innerText = 'סורק כעת...';
-      addActivityLog('מתבצעת סריקה אוטומטית עבור כל 10 הבקתות באשכול אבראו...', 'info');
+      addActivityLog('מתבצעת סריקה אוטומטית עבור כל 11 הבקתות באשכול אבראו...', 'info');
 
       for (const hut of huts) {
         await checkSingleHut(hut.id);
@@ -1314,8 +1330,8 @@
 
       if (btn) btn.disabled = false;
       if (spinner) spinner.classList.add('hidden');
-      if (text) text.innerText = 'סרוק את כל 10 הבקתות';
-      showToast('סריקת כל 10 הבקתות הושלמה!', 'success');
+      if (text) text.innerText = 'סרוק את כל 11 הבקתות';
+      showToast('סריקת כל 11 הבקתות הושלמה!', 'success');
       remainingTimerSeconds = checkIntervalSeconds;
     }
 
@@ -1691,7 +1707,7 @@ jobs:
       remainingTimerSeconds--;
       if (remainingTimerSeconds <= 0) {
         remainingTimerSeconds = checkIntervalSeconds;
-        addActivityLog('⏱️ בדיקה שעתית אוטומטית: סורק את כל 10 הבקתות באשכול אבראו...', 'info');
+        addActivityLog('⏱️ בדיקה שעתית אוטומטית: סורק את כל 11 הבקתות באשכול אבראו...', 'info');
         checkAllHuts();
       }
       const mins = Math.floor(remainingTimerSeconds / 60).toString().padStart(2, '0');
@@ -1705,7 +1721,7 @@ jobs:
     function initApp() {
       renderStats();
       renderHuts();
-      addActivityLog('מערכת המעקב הוגדרה עבור אשכול אבראו המלא (10 בקתות כולל Malga Federa • בדיקה אוטומטית כל שעה).', 'info');
+      addActivityLog('מערכת המעקב הוגדרה עבור אשכול אבראו המלא (11 בקתות כולל Ristoro Belvedere • בדיקה אוטומטית כל שעה).', 'info');
     }
 
     if (document.readyState === 'loading') {
